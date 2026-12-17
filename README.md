@@ -1,0 +1,51 @@
+# MCP for Lovable
+
+**How many urgent tickets still need attention?** Run one read-only MCP tool against a public support queue. Then connect it to a signed-in user's Supabase data.
+
+```text
+MCP client  →  get_support_queue_report  →  five counts
+                                            open · pending · resolvedLast7Days
+                                            urgent · unresolvedUrgent
+```
+
+## Try the public demo
+
+Use Node.js 22+ and npm. No model key or NoNewTab account required.
+
+```sh
+git clone https://github.com/cryptogun1/mcp-for-lovable.git
+cd mcp-for-lovable
+npm ci --ignore-scripts
+npm run demo
+```
+
+The demo starts a local MCP server over stdio, discovers the tool and calls the [Helpnest demo API](https://swiftcare-request-center.lovable.app/openapi.json). The question is fixed. The answer comes from the live API. The count to watch is `unresolvedUrgent`, which includes urgent open and pending tickets. The tool accepts no arguments and returns no ticket text.
+
+## Bring your own Lovable app
+
+In a development copy of your project, attach [report.sql](report.sql) to Lovable and paste this prompt.
+
+> Find the data behind my support queue. Adapt this read-only report to my schema and status values. Keep the function name and five output fields. Respect the signed-in user's existing workspace permissions. Show me the migration and a two-customer isolation test before applying anything. If you cannot verify access, stop and explain what is missing. Never use an admin key.
+
+1. Review the table and its SELECT policies. The template expects `public.tickets` with `status`, `priority` and `updated_at`. It counts resolved tickets updated in the last seven days. It requires [row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security). Check that no policy grants access across customers.
+2. Apply the reviewed SQL in your test project. The function uses the caller's permissions. Check two different signed-in accounts with different counts. Confirm signed-out requests fail.
+3. Inject these variables through a local secret manager. Keep tokens out of source files, prompts, logs and Git.
+
+| Variable | Value |
+| --- | --- |
+| `QUEUE_PROJECT` | The 20-character Supabase project ref, not a Lovable editor URL |
+| `QUEUE_PUBLIC_KEY` | The project's `sb_publishable_` key |
+| `QUEUE_USER_TOKEN` | A short-lived test customer's Supabase access token |
+
+Run `npm run demo -- --supabase`. The client uses the standard `https://<ref>.supabase.co` endpoint. If the token expires, sign in again. For a local MCP client use `node /absolute/path/to/server.js --supabase` with the same environment. Omit the flag and all three variables for the public demo.
+
+**One process represents one user.** Keep this local. Never expose the process as a shared server. Supabase verifies the token and enforces your database policies.
+
+## Help shape the next example
+
+Run `npm test` for offline tests with temporary Postgres data. [Request an example](https://github.com/cryptogun1/mcp-for-lovable/issues) with a customer question and the expected answer using invented data. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
+
+Want a hosted MCP URL for your customers? [Explore NoNewTab](https://nonewtab.com/?utm_source=github&utm_medium=readme&utm_campaign=lovable_supabase). Hosting, provisioning and OAuth are separate from this local starter.
+
+[MIT license](LICENSE)
+

@@ -1,0 +1,16 @@
+{
+  "name": "mcp-for-lovable",
+  "version": "0.1.0",
+  "description": "Ask about a support queue with one read-only MCP tool",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node demo.js",
+    "test": "node --test"
+  },
+  "dependencies": { "@modelcontextprotocol/sdk": "1.32.2", "zod": "^4.2.0" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.3" }
+}
