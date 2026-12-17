@@ -1,9 +1,9 @@
 {
   "name": "@nonewtab/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Run a read-only support queue MCP server for Lovable and Supabase, or try it locally with Helpnest.",
   "bin": { "nonewtab-mcp": "cli.js" },
-  "files": ["cli.js", "server.js", "demo.js", "report.js", "report.sql", "find-public-reports.sql", "SECURITY.md", "CONTRIBUTING.md"],
+  "files": ["cli.js", "activate.js", "server.js", "demo.js", "report.js", "report.sql", "find-public-reports.sql", "SECURITY.md", "CONTRIBUTING.md"],
   "repository": { "type": "git", "url": "git+https://github.com/cryptogun1/mcp-for-lovable.git" },
   "homepage": "https://nonewtab.com/lovable/",
   "bugs": { "url": "https://github.com/cryptogun1/mcp-for-lovable/issues" },

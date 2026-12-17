@@ -12,18 +12,22 @@ MCP client  →  get_support_queue_report  →  five counts
 
 ## Try the public demo
 
-Run this with Node.js 22+ and npm. If npm asks to install the package, check the source before accepting. No model key or NoNewTab account required.
+Use Node.js 22+ and npm. The download is public. The first run asks you to sign in or create a free NoNewTab account. No model key or credits required.
 
 ```sh
-npx https://github.com/cryptogun1/mcp-for-lovable/archive/refs/tags/v0.2.0.tar.gz
+npx @nonewtab/mcp
 ```
 
-The command starts a local MCP server over stdio, discovers the tool and calls the [Helpnest demo API](https://swiftcare-request-center.lovable.app/openapi.json). It prints live counts and exits. The question is fixed. The count to watch is `unresolvedUrgent`, which includes urgent open and pending tickets. The tool accepts no arguments and returns no ticket text.
+1. Confirm installation if prompted. Open the NoNewTab link printed in your terminal.
+2. Sign in and return to the activation tab. Match the eight characters on your screen and select **Activate local MCP**. Only approve commands you started.
+3. Return to your terminal. The demo starts a local MCP server over stdio, discovers the tool, calls the [Helpnest demo API](https://swiftcare-request-center.lovable.app/openapi.json) and exits. The five counts include `unresolvedUrgent`, the number of urgent open and pending tickets. It returns no ticket text.
+
+The CLI checks a random pairing code with NoNewTab during setup. It stores a completion flag in `~/.nonewtab/local-setup-v1`. The flag gives no access to accounts or customer data. Run `npx @nonewtab/mcp --forget` to remove it. Subsequent reports go directly to Helpnest or your configured Supabase project.
 
 For a desktop MCP client, use `npx` as the command and the following arguments. Review the package before using `--yes` to skip npm's installation prompt.
 
 ```json
-["--yes", "https://github.com/cryptogun1/mcp-for-lovable/archive/refs/tags/v0.2.0.tar.gz", "--stdio"]
+["--yes", "@nonewtab/mcp", "--stdio"]
 ```
 
 ## Develop locally
@@ -53,7 +57,7 @@ In a development copy of your project, attach [report.sql](report.sql) to Lovabl
 | `QUEUE_PUBLIC_KEY` | The project's `sb_publishable_` key |
 | `QUEUE_USER_TOKEN` | A short-lived test customer's Supabase access token |
 
-Run `npm run demo -- --supabase`. The client uses the standard `https://<ref>.supabase.co` endpoint. If the token expires, sign in again. For a local MCP client use `node /absolute/path/to/server.js --supabase` with the same environment. Omit the flag and all three variables for the public demo.
+Run `npx @nonewtab/mcp --supabase`. The client uses the standard `https://<ref>.supabase.co` endpoint. If the token expires, sign in again. For a local MCP client append `--supabase` to the stdio arguments above and supply the same environment. Omit the flag and all three variables for the public demo.
 
 **One process represents one user.** Keep this local. Never expose the process as a shared server. Supabase verifies the token and enforces your database policies.
 

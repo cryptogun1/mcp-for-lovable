@@ -6,9 +6,14 @@ if (flags.length === 1 && flags[0] === '--help') {
   console.log([
     'npx @nonewtab/mcp                Run the public Helpnest queue example once',
     'npx @nonewtab/mcp --stdio        Start the local MCP server for a client',
+    'npx @nonewtab/mcp --forget       Remove this computer’s setup preference',
     'Add --supabase to use your configured signed-in account.',
     'See https://github.com/cryptogun1/mcp-for-lovable for setup.'
   ].join('\n'));
+} else if (flags.length === 1 && flags[0] === '--forget') {
+  const { forget } = await import('./activate.js');
+  await forget();
+  console.log('Local setup preference removed.');
 } else if (flags.length === 1 && flags[0] === '--version') {
   console.log(JSON.parse(readFileSync(new URL('./package.json', import.meta.url))).version);
 } else if (new Set(flags).size !== flags.length ||
