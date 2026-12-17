@@ -12,7 +12,21 @@ MCP client  →  get_support_queue_report  →  five counts
 
 ## Try the public demo
 
-Use Node.js 22+ and npm. No model key or NoNewTab account required.
+Run this with Node.js 22+ and npm. If npm asks to install the package, check the source before accepting. No model key or NoNewTab account required.
+
+```sh
+npx https://github.com/cryptogun1/mcp-for-lovable/archive/refs/tags/v0.2.0.tar.gz
+```
+
+The command starts a local MCP server over stdio, discovers the tool and calls the [Helpnest demo API](https://swiftcare-request-center.lovable.app/openapi.json). It prints live counts and exits. The question is fixed. The count to watch is `unresolvedUrgent`, which includes urgent open and pending tickets. The tool accepts no arguments and returns no ticket text.
+
+For a desktop MCP client, use `npx` as the command and the following arguments. Review the package before using `--yes` to skip npm's installation prompt.
+
+```json
+["--yes", "https://github.com/cryptogun1/mcp-for-lovable/archive/refs/tags/v0.2.0.tar.gz", "--stdio"]
+```
+
+## Develop locally
 
 ```sh
 git clone https://github.com/cryptogun1/mcp-for-lovable.git
@@ -21,7 +35,7 @@ npm ci --ignore-scripts
 npm run demo
 ```
 
-The demo starts a local MCP server over stdio, discovers the tool and calls the [Helpnest demo API](https://swiftcare-request-center.lovable.app/openapi.json). The question is fixed. The answer comes from the live API. The count to watch is `unresolvedUrgent`, which includes urgent open and pending tickets. The tool accepts no arguments and returns no ticket text.
+Run `node cli.js --help` for available options.
 
 ## Bring your own Lovable app
 

@@ -5,7 +5,7 @@ import { source, totals } from './report.js';
 
 const args = process.argv.slice(2);
 const config = source(args, process.env);
-const client = new Client({ name: 'queue-check', version: '0.1.0' });
+const client = new Client({ name: 'queue-check', version: '0.2.0' });
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [fileURLToPath(new URL('./server.js', import.meta.url)), ...args],
