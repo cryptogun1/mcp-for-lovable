@@ -56,3 +56,18 @@ test('Postgres fixture isolates two customers and denies anon', async () => {
 });
 
 
+test('public discovery skips private, volatile, overloaded and definer functions', async ()=>{
+  const db=new PGlite();
+  try{
+    await db.exec(`create role anon;
+      create function allowed() returns json language sql stable as 'select null::json';
+      create function blocked() returns json language sql stable as 'select null::json';
+      revoke execute on function blocked() from public;
+      create function unsafe() returns json language sql stable security definer as 'select null::json';
+      create function writes() returns json language sql volatile as 'select null::json';
+      create function multi() returns json language sql stable as 'select null::json';
+      create function multi(int) returns json language sql stable as 'select null::json';`);
+    const sql=await readFile(new URL('./find-public-reports.sql',import.meta.url),'utf8');
+    assert.deepEqual((await db.query(sql)).rows,[{report_name:'allowed',report_path:'/rest/v1/rpc/allowed'}]);
+  }finally{await db.close();}
+});

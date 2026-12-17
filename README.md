@@ -8,6 +8,8 @@ MCP client  →  get_support_queue_report  →  five counts
                                             urgent · unresolvedUrgent
 ```
 
+**[Run the live example in your browser →](https://nonewtab.com/lovable/?utm_source=github&utm_medium=readme&utm_campaign=lovable_supabase)** · [Request a report](https://github.com/cryptogun1/mcp-for-lovable/issues/new?title=Report%20idea&body=My%20customer%20asks%3A%20%0AExpected%20answer%20with%20invented%20data%3A%20%0A%0APlease%20omit%20secrets%20and%20personal%20information.)
+
 ## Try the public demo
 
 Use Node.js 22+ and npm. No model key or NoNewTab account required.
@@ -45,7 +47,6 @@ Run `npm run demo -- --supabase`. The client uses the standard `https://<ref>.su
 
 Run `npm test` for offline tests with temporary Postgres data. [Request an example](https://github.com/cryptogun1/mcp-for-lovable/issues) with a customer question and the expected answer using invented data. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
 
-Want a hosted MCP URL for your customers? [Explore NoNewTab](https://nonewtab.com/?utm_source=github&utm_medium=readme&utm_campaign=lovable_supabase). Hosting, provisioning and OAuth are separate from this local starter.
+Want a hosted MCP URL for your customers? [Explore NoNewTab](https://nonewtab.com/lovable/?utm_source=github&utm_medium=readme&utm_campaign=lovable_supabase). Hosting, provisioning and OAuth are separate from this local starter.
 
 [MIT license](LICENSE)
-
