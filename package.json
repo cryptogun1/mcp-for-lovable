@@ -1,22 +1,57 @@
 {
   "name": "@nonewtab/mcp",
-  "version": "0.2.1",
-  "description": "Run a read-only support queue MCP server for Lovable and Supabase, or try it locally with Helpnest.",
-  "bin": { "nonewtab-mcp": "cli.js" },
-  "files": ["cli.js", "activate.js", "server.js", "demo.js", "report.js", "report.sql", "find-public-reports.sql", "SECURITY.md", "CONTRIBUTING.md"],
-  "repository": { "type": "git", "url": "git+https://github.com/cryptogun1/mcp-for-lovable.git" },
+  "version": "0.3.1",
+  "description": "Turn a public Lovable list into a read-only MCP report or connect a Supabase report to your assistant.",
+  "bin": {
+    "nonewtab-mcp": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "activate.js",
+    "server.js",
+    "demo.js",
+    "report.js",
+    "supabase/report.sql",
+    "supabase/find-public-reports.sql",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "discover.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryptogun1/mcp-for-lovable.git"
+  },
   "homepage": "https://nonewtab.com/lovable/",
-  "bugs": { "url": "https://github.com/cryptogun1/mcp-for-lovable/issues" },
-  "keywords": ["mcp", "lovable", "supabase", "model-context-protocol", "nonewtab"],
-  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "bugs": {
+    "url": "https://github.com/cryptogun1/mcp-for-lovable/issues"
+  },
+  "keywords": [
+    "mcp",
+    "lovable",
+    "supabase",
+    "model-context-protocol",
+    "nonewtab"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
     "demo": "node demo.js",
     "test": "node --test"
   },
-  "dependencies": { "@modelcontextprotocol/sdk": "1.32.2", "zod": "^4.2.0" },
-  "devDependencies": { "@electric-sql/pglite": "0.6.3" }
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "htmlparser2": "^10.0.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
 }

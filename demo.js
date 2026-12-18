@@ -7,7 +7,7 @@ import { activate } from './activate.js';
 const args = process.argv.slice(2);
 const config = source(args, process.env);
 if (!await activate(true)) process.exit(1);
-const client = new Client({ name: 'queue-check', version: '0.2.1' });
+const client = new Client({ name: 'queue-check', version: '0.3.1' });
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [fileURLToPath(new URL('./server.js', import.meta.url)), ...args],

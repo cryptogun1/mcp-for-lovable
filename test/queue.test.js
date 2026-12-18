@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
-import { source, readReport } from './report.js';
+import { source, readReport } from '../report.js';
 
 const ref = 'abcdefghijabcdefghij';
 const iss = 'https://' + ref + '.supabase.co/auth/v1';
@@ -39,7 +39,7 @@ test('Postgres fixture isolates two customers and denies anon', async () => {
       insert into tickets values ('a','open','urgent',default),('a','resolved','normal',default),
         ('b','pending','normal',default),('b','resolved','urgent',now()-interval '8 days');
       grant select on tickets to authenticated;`);
-    const sql = await readFile(new URL('./report.sql', import.meta.url), 'utf8');
+    const sql = await readFile(new URL('../supabase/report.sql', import.meta.url), 'utf8');
     await assert.rejects(db.exec(sql), /Enable and test RLS/);
     await db.exec(`rollback; alter table tickets enable row level security;
       create policy own on tickets for select to authenticated
@@ -67,7 +67,7 @@ test('public discovery skips private, volatile, overloaded and definer functions
       create function writes() returns json language sql volatile as 'select null::json';
       create function multi() returns json language sql stable as 'select null::json';
       create function multi(int) returns json language sql stable as 'select null::json';`);
-    const sql=await readFile(new URL('./find-public-reports.sql',import.meta.url),'utf8');
+    const sql=await readFile(new URL('../supabase/find-public-reports.sql',import.meta.url),'utf8');
     assert.deepEqual((await db.query(sql)).rows,[{report_name:'allowed',report_path:'/rest/v1/rpc/allowed'}]);
   }finally{await db.close();}
 });

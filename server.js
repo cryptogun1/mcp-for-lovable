@@ -6,7 +6,7 @@ import { activate } from './activate.js';
 
 const config = source(process.argv.slice(2), process.env);
 if (!await activate(false)) process.exit(1);
-const server = new McpServer({ name: 'mcp-for-lovable', version: '0.2.1' });
+const server = new McpServer({ name: 'mcp-for-lovable', version: '0.3.1' });
 server.registerTool('get_support_queue_report', {
   title: config.label + ' · Support queue',
   description: config.label + '. Count open, pending and urgent tickets. unresolvedUrgent counts urgent tickets still open or pending. resolvedLast7Days counts resolved tickets updated in the last seven days.',
