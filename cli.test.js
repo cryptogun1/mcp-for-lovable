@@ -33,6 +33,10 @@ test('stdio requires setup, then announces only the expected read-only report', 
   assert.equal(first.status, 1);
   assert.equal(first.stdout,'');
   assert.match(first.stderr, /activate this computer/);
+  const url = 'https://arc-seed.lovable.app/resources';
+  const publicList = spawnSync(process.execPath, [cli,url,'--stdio'], {env,encoding:'utf8',timeout:5000});
+  assert.equal(publicList.status, 1);
+  assert.match(publicList.stderr, /activate this computer/);
   mkdirSync(join(home,'.nonewtab'));
   writeFileSync(join(home,'.nonewtab','local-setup-v1'),'activated\n');
   const client = new Client({name:'local-test', version:'1.0.0'});
@@ -43,6 +47,13 @@ test('stdio requires setup, then announces only the expected read-only report', 
     assert.deepEqual(tools.map(t => t.name), ['get_support_queue_report']);
     assert.equal(tools[0].annotations.readOnlyHint, true);
   } finally { await client.close(); }
+  const listClient = new Client({name:'list-test', version:'1.0.0'});
+  try {
+    await listClient.connect(new StdioClientTransport({command:process.execPath, args:[cli,url,'--stdio'], env}));
+    const { tools } = await listClient.listTools();
+    assert.deepEqual(tools.map(t => t.name), ['get_public_list_summary']);
+    assert.equal(tools[0].annotations.readOnlyHint, true);
+  } finally { await listClient.close(); }
   assert.equal(spawnSync(process.execPath,[cli,'--forget'],{env}).status,0);
   assert.equal(spawnSync(process.execPath,[cli,'--stdio'],{env,timeout:5000}).status,1);
 });
